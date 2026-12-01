@@ -51,6 +51,11 @@
     # Virtual filesystem backends for Nautilus (network browsing, smb://, trash, MTP).
     services.gvfs.enable = true;
 
+    # UPower daemon for noctalia's battery widget (it reads the charge over D-Bus, not
+    # /sys). GNOME/KDE enable this themselves. Separate from tlp-pd, which only serves
+    # the org.freedesktop.UPower.PowerProfiles name.
+    services.upower.enable = true;
+
     # BlueZ daemon for noctalia's bluetooth widget.
     hardware.bluetooth = {
       enable = true;
