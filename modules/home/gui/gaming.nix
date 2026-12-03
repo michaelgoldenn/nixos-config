@@ -9,6 +9,18 @@
 }:
 let
   ftlman = flake.inputs.ftlman.packages.${pkgs.stdenv.hostPlatform.system}.default;
+  # local patchwork checkout; the launcher runs whatever is currently built there
+  patchworkDir = "${config.home.homeDirectory}/projects/patchwork";
+  # patchwork can't see nix-store javas on its own; hand it the same ones prism gets
+  patchworkJavaPaths = lib.concatMapStringsSep ":" (jdk: "${jdk}/bin/java") (
+    with pkgs;
+    [
+      jdk25
+      jdk21
+      jdk17
+      jdk8
+    ]
+  );
 in
 {
   options.gaming.enable = lib.mkEnableOption "gaming";
@@ -33,8 +45,21 @@ in
       flake.inputs.risabh-packages.packages.${pkgs.stdenv.hostPlatform.system}.ab-download-manager
     ];
 
+    # patchwork mod manager, run from the local dev build (not packaged by nix)
+    xdg.desktopEntries.patchwork = {
+      name = "Patchwork";
+      comment = "A universal mod manager";
+      exec = "env PATCHWORK_JAVA_PATHS=${patchworkJavaPaths} ${patchworkDir}/target/debug/patchwork-gui %u";
+      icon = "${patchworkDir}/crates/patchwork-gui/icons/128x128.png";
+      categories = [ "Utility" ];
+      mimeType = [ "x-scheme-handler/nxm" ];
+      settings.StartupWMClass = "patchwork-gui";
+    };
+
+    # also for running patchwork from a terminal / cargo run (after re-login)
+    home.sessionVariables.PATCHWORK_JAVA_PATHS = patchworkJavaPaths;
+
     # nexus mods "mod manager download" links -> patchwork
-    # (desktop file lives in ~/.local/share/applications, not managed by nix)
-    xdg.mimeApps.defaultApplications."x-scheme-handler/nxm" = "patchwork-gui-handler.desktop";
+    xdg.mimeApps.defaultApplications."x-scheme-handler/nxm" = "patchwork.desktop";
   };
 }
