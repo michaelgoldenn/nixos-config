@@ -26,7 +26,6 @@
           shuffle # shuffle+ (special characters are sanitized out of extension names)
           history
           showQueueDuration
-          autoVolume
           songStats
           beautifulLyrics
           skipStats # shows stats on which songs you skip
