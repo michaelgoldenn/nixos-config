@@ -60,6 +60,9 @@
     hardware.bluetooth = {
       enable = true;
       powerOnBoot = true;
+      # Without this the adapter comes up Pairable: no, so pairings complete without
+      # storing a link key (Bonded: no) and devices drop on the next reconnect.
+      settings.General.AlwaysPairable = true;
     };
 
     xdg.portal = {

@@ -116,6 +116,10 @@
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
+  # Patch firmware for the Broadcom BCM20702B0 USB bluetooth dongle (19ff:0239);
+  # without it btusb logs "BCM: firmware Patch file not found".
+  hardware.firmware = [ pkgs.broadcom-bt-firmware ];
+
   # graphics drivers
   services.xserver.videoDrivers = [ "nvidia" ];
   # Enable OpenGL and Vulkan
