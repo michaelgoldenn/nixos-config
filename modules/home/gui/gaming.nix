@@ -59,7 +59,20 @@ in
     # also for running patchwork from a terminal / cargo run (after re-login)
     home.sessionVariables.PATCHWORK_JAVA_PATHS = patchworkJavaPaths;
 
-    # nexus mods "mod manager download" links -> patchwork
-    xdg.mimeApps.defaultApplications."x-scheme-handler/nxm" = "patchwork.desktop";
+    # stop plain wine from writing wine-extension-*.desktop / mime files that hijack
+    # xml, rtf, ini etc. (Proton/Lutris already disable this themselves)
+    home.sessionVariables.WINEDLLOVERRIDES = "winemenubuilder.exe=d";
+
+    # windows executables run with wine instead of opening in the archive manager
+    xdg.mimeApps.defaultApplications =
+      lib.genAttrs [
+        "application/x-ms-dos-executable"
+        "application/x-msdownload"
+        "application/vnd.microsoft.portable-executable"
+      ] (_: "wine.desktop")
+      // {
+        # nexus mods "mod manager download" links -> patchwork
+        "x-scheme-handler/nxm" = "patchwork.desktop";
+      };
   };
 }

@@ -51,7 +51,10 @@ in
       genericName = "Pick a color from the screen";
       comment = "Click any pixel to copy its hex color to the clipboard";
       icon = "color-select";
-      categories = [ "Graphics" "Utility" ];
+      categories = [
+        "Graphics"
+        "Utility"
+      ];
       exec = toString (
         pkgs.writeShellScript "color-picker" ''
           color=$(${lib.getExe pkgs.hyprpicker} --autocopy --format=hex) || exit 0
@@ -73,12 +76,39 @@ in
         "image/heic"
         "image/jxl"
         "image/x-icon"
+        "image/jp2"
+        "image/qoi"
+        "image/x-tga" # otherwise Aseprite
+        "image/x-portable-anymap" # pnm family: otherwise noctalia's screenshot annotator
+        "image/x-portable-bitmap"
+        "image/x-portable-graymap"
+        "image/x-portable-pixmap"
+        "image/x-xbitmap"
+        "image/x-xpixmap"
       ];
       "org.gnome.Papers.desktop" = [
         "application/pdf"
         "image/vnd.djvu"
         "application/x-cbz"
         "application/x-cbr"
+        "application/x-cb7"
+      ];
+      # ebooks: otherwise calibre's *editor* grabs epub/mobi
+      "calibre-ebook-viewer.desktop" = [
+        "application/epub+zip"
+        "application/x-mobipocket-ebook"
+        "application/x-mobi8-ebook"
+        "text/fb2+xml"
+      ];
+      # word-processor docs: otherwise calibre (odt/docx) or wine's wordpad (rtf)
+      "writer.desktop" = [
+        "application/vnd.oasis.opendocument.text"
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+        "application/vnd.ms-word.document.macroenabled.12"
+        "application/msword"
+        "application/rtf"
+        "text/rtf"
+        "application/x-mswrite"
       ];
       "vlc.desktop" = [
         "video/mp4"
@@ -99,6 +129,11 @@ in
         "audio/x-wav"
         "audio/mp4"
         "audio/aac"
+        "audio/x-vorbis+ogg" # otherwise VLC
+        "audio/x-opus+ogg"
+        "audio/x-flac"
+        "audio/x-m4a"
+        "audio/x-aiff"
       ];
       "org.gnome.TextEditor.desktop" = [
         "text/plain"
@@ -107,7 +142,24 @@ in
         "application/x-shellscript"
         "application/toml"
         "application/x-yaml"
+        "application/json"
+        "application/xml" # otherwise wine's notepad
+        "application/x-wine-extension-ini" # wine registers *.ini under its own type
+        # source types Helix claims; Helix is a terminal app, so it'd pop up in xterm
+        "text/x-c"
+        "text/x-csrc"
+        "text/x-chdr"
+        "text/x-c++"
+        "text/x-c++src"
+        "text/x-c++hdr"
+        "text/x-java"
+        "text/x-makefile"
+        "text/x-pascal"
+        "text/x-tcl"
+        "text/x-tex"
       ];
+      # folders: nothing set this, so the first app listing inode/directory (VSCodium) won
+      "org.gnome.Nautilus.desktop" = [ "inode/directory" ];
       "org.gnome.FileRoller.desktop" = [
         "application/zip"
         "application/x-tar"
@@ -125,5 +177,8 @@ in
         "font/woff2"
       ];
     };
+
+    # PeaZip's "add to archive" claims octet-stream, i.e. every unrecognised file
+    xdg.mimeApps.associations.removed."application/octet-stream" = "peazip-add-to-archive.desktop";
   };
 }
