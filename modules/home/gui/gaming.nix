@@ -41,6 +41,8 @@ in
       vintagestory
       ludusavi # game backups
 
+      olympus # celeste
+
       qbittorrent
       flake.inputs.risabh-packages.packages.${pkgs.stdenv.hostPlatform.system}.ab-download-manager
     ];
