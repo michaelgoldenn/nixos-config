@@ -33,8 +33,9 @@ in
       r2modman
       # ftlman
       lutris
-      wine
+      wineWow64Packages.stable # 32+64-bit (plain `wine` is 32-bit only)
       winetricks
+      umu-launcher # run windows games with proton outside steam (`umu-run game.exe`)
       heroic
       protonup-qt
       prismlauncher # minecraft
@@ -60,6 +61,10 @@ in
 
     # also for running patchwork from a terminal / cargo run (after re-login)
     home.sessionVariables.PATCHWORK_JAVA_PATHS = patchworkJavaPaths;
+
+    # umu-run uses nix's GE-Proton by default (instead of downloading UMU-Proton).
+    # override per run with PROTONPATH=GE-Proton (latest from github) or another proton dir
+    home.sessionVariables.PROTONPATH = "${pkgs.proton-ge-bin.steamcompattool}";
 
     # stop plain wine from writing wine-extension-*.desktop / mime files that hijack
     # xml, rtf, ini etc. (Proton/Lutris already disable this themselves)
